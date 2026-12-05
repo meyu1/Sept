@@ -29,6 +29,38 @@ Les logs llama.cpp fournis le 4 décembre montrent environ 215–225 tokens/s en
 
 ## Prochaine session — ordre d'exécution
 
+### PRIORITÉ 0 — Remettre SEPT à plat avant toute nouvelle évolution
+
+Objectif : repartir d'une compréhension simple et vérifiable du projet. L'utilisateur est encore en phase de découverte de SEPT : éviter de multiplier les versions techniques, les migrations et les changements simultanés. Expliquer les opérations progressivement, une étape à la fois.
+
+- Faire l'inventaire des seuls fichiers Python réellement actifs et développés pour SEPT. Pour chacun : rôle, responsabilités, appels entrants/sortants et statut (actif, expérimental, ancien/inutilisé). Ne pas confondre fichiers présents et code réellement exécuté.
+- Reconstituer le parcours réel du chat et de la mémoire à partir du code, sans se contenter des résumés documentaires. Garder une vue d'ensemble courte : quelles briques interviennent, dans quel ordre et pourquoi.
+- Clarifier les numérotations : V3 désigne le moteur/révision du résumé de conversation; V4 désigne la version du schéma SQLite et ses migrations. Ce ne sont pas deux versions concurrentes de SEPT. Éviter d'introduire une nouvelle numérotation tant qu'une convention simple n'est pas décidée.
+- Examiner les bases TEST et PROD en lecture seule : schéma réellement présent, migrations enregistrées, tables de liaison, données de test, souvenirs injectés manuellement et traces issues des conversations. Ne pas les qualifier de « vides » ou de « fonctionnelles » sans vérification directe. Ne rien supprimer, réinitialiser, migrer ni modifier pendant cet inventaire.
+- Établir ce qui fonctionne réellement, ce qui est seulement intégré dans le code, ce qui a été testé et ce qui reste hypothétique. Séparer clairement ces quatre états.
+- À partir de cet état des lieux, définir une base de code de référence cohérente et compréhensible. La proposition d'une nouvelle version de travail (par exemple V5) puis d'une première base stable officielle (V1) reste une convention à décider, pas une migration à lancer d'office. Préserver l'historique et les mécanismes validés; ne pas reconstruire pour le simple plaisir de repartir de zéro.
+- Garder comme test fonctionnel central la mémorisation autonome d'une préférence personnelle communiquée naturellement (ex. « je préfère le chocolat le matin »), sans demande explicite de mémorisation, puis son rappel dans une conversation indépendante.
+- Travailler lentement : une modification à la fois, expliquer son effet avant de l'appliquer, tester avant de poursuivre. Pas de grand nettoyage ni de pull/changement global non compris.
+
+### Analyse V3 — constats à vérifier pendant cette remise à plat
+
+Le fichier actuel `sept_summary_generate.py` porte la version de prompt `conversation-summary-v3-memory-balance`. Les consignes ont été élargies pour conserver aussi les progrès, blocages, résultats et objectifs de projet utiles, et pas uniquement les informations permanentes.
+
+Le résumé V3 est incrémental : il reprend le résumé actif, les nouveaux messages depuis la borne de couverture et produit six catégories : `user_facts`, `user_decisions`, `current_state`, `open_loops`, `constraints` et `assistant_proposals`.
+
+Les consignes restent prudentes : faits personnels, décisions, contraintes et sujets ouverts doivent être fondés sur des messages utilisateur; les éléments doivent avoir une provenance précise; les extraits doivent correspondre aux messages sources; les informations incertaines ou contradictoires sont écartées. L'élargissement récent cible surtout `current_state` et `open_loops`, sans renforcer aussi explicitement la détection des préférences personnelles.
+
+Hypothèse à vérifier, pas conclusion : une préférence simple et durable comme le chocolat devrait pouvoir entrer dans `user_facts`, mais le prompt donne peu d'exemples de goûts, habitudes, préférences ou aversions. Il est donc possible que la sélection V3 omette ce type d'information. Il faut toutefois tracer une exécution réelle avant de modifier le prompt.
+
+Ordre de diagnostic :
+1. Vérifier que le message source a bien été inclus dans l'entrée de V3.
+2. Lire le résumé V3 effectivement produit et vérifier si la préférence apparaît dans `user_facts`.
+3. Si elle apparaît, suivre sa consolidation : validation des sources, détection de conflit, classification/admission et écriture SQLite.
+4. Vérifier la provenance du souvenir créé, puis son rappel par FTS5 dans une conversation indépendante.
+
+Ne pas confondre résumé V3, souvenir durable, événement, historique brut et simple réponse dans le même fil. Ne pas modifier le prompt ni le schéma avant d'avoir localisé précisément l'étape où l'information disparaît.
+
+
 ### 1. Continuer les essais exploratoires
 - Utiliser SEPTGPT normalement et observer son identité, ses réponses, son accès aux informations utilisateur et sa continuité entre conversations.
 - Distinguer les faits retrouvés dans l'historique, les souvenirs persistants et les informations éventuellement fournies par le contexte.

@@ -43,7 +43,7 @@ Ces validations sont locales et rapportées. Aucun workflow GitHub Actions n'est
 - [x] Envoyer un second message dans le même fil sans recréer de conversation.
 - [ ] Recharger la page et vérifier la relecture complète de l'historique depuis SQLite.
 - [ ] Vérifier plusieurs conversations indépendantes et l'absence de mélange.
-- [x] Publier/versionner le code API TEST et le frontend sur GitHub `main` (commit `b158bef`).
+- [x] Valider localement le parcours frontend → API TEST → moteur.
 - [ ] Vérifier Host/Origin/CORS et les limites de lancement avant tout usage au-delà de la machine locale.
 - [ ] Définir l'identité et la personnalité de SEPT, distinctes de celles du modèle.
 - [ ] Vérifier la provenance des informations personnelles retrouvées dans une nouvelle conversation.
@@ -51,12 +51,12 @@ Ces validations sont locales et rapportées. Aucun workflow GitHub Actions n'est
 - [ ] Instrumenter la latence autour de llama.cpp. Les logs fournis montrent environ 215–225 tokens/s en génération; la latence ressentie existait déjà avant l'API et sa cause n'est pas encore identifiée.
 - [ ] Étudier le streaming après instrumentation et validation du parcours synchrone.
 
-Le contrat d'échange est [FRONTEND_BACKEND_CONTRACT.md](../frontend/FRONTEND_BACKEND_CONTRACT.md); le suivi détaillé est [UI_PLAN.md](../frontend/UI_PLAN.md); l'état opérationnel est l'état détaillé du projet. L'API et le frontend sont présents sur GitHub `main` depuis le commit `b158bef`. Le jalon interface fonctionnelle est terminé; les validations de persistance après rechargement, identité, mémoire, sécurité et instrumentation restent ouvertes.
+Le contrat d'échange est [FRONTEND_BACKEND_CONTRACT.md](../frontend/FRONTEND_BACKEND_CONTRACT.md); le suivi détaillé est [UI_PLAN.md](../frontend/UI_PLAN.md); l'état opérationnel est l'état détaillé du projet. Le code de l'API et du frontend est conservé dans le workspace applicatif local. Le jalon interface fonctionnelle est terminé; les validations de persistance après rechargement, identité, mémoire, sécurité et instrumentation restent ouvertes.
 ## 4. Dettes techniques avant ou pendant le chantier GUI
 
-- [ ] Adapter le lanceur llama.cpp, qui contient encore des chemins absolus vers `D:\SEPT`, au workspace actuel.
-- [x] Retirer du suivi Git les bases SQLite et les artefacts runtime suivis précédemment (commit `b158bef`); les bases restent présentes dans la copie Dropbox locale.
-- [x] Retirer du suivi Git les caches Python; les caches locaux/Dropbox ne sont pas supprimés.
+- [ ] Vérifier que le lanceur llama.cpp résout ses chemins depuis la configuration du workspace actif.
+- [x] Maintenir les bases SQLite et les artefacts runtime hors du dépôt documentaire.
+- [x] Maintenir les caches et dépendances d'exécution hors du dépôt documentaire.
 - [ ] Définir une procédure de sauvegarde/restauration et de promotion TEST vers PROD.
 
 ## 5. Hors périmètre actuel

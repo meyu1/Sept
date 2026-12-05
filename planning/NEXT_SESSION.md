@@ -2,8 +2,8 @@
 
 **Mise à jour :** 5 décembre 2026  
 **Dépôt :** `meyu1/Sept`, branche `main`  
-**Workspace actif unique :** `C:\\Users\\Seb\\Documents\\Codex\\SEPT\\`  
-**Code :** `C:\\Users\\Seb\\Documents\\Codex\\SEPT\\Sept\\`
+**Workspace actif unique :** workspace local SEPT
+**Code :** sous-dossier applicatif local `Sept/`
 
 ## État actuel — 4 décembre 2026
 
@@ -21,7 +21,7 @@ Le socle CLI/mémoire reste présent : services PROD/TEST séparés, schéma V4,
 - Dans une nouvelle conversation, SEPT a répondu « Seb » à la question du prénom, contrairement à un essai précédent dans un ancien fil. L'origine exacte de cette information reste à vérifier.
 - L'interface fonctionne en mode synchrone/non-streaming : la réponse apparaît après la fin complète du tour.
 - Le rechargement navigateur et la relecture du fil après rechargement restent à valider explicitement.
-- L'API TEST et le frontend sont maintenant versionnés sur GitHub `main` (commit `b158bef`). Le dépôt distant contient les sources; la copie Dropbox conserve aussi les données et artefacts locaux exclus de Git.
+- Le code API TEST et le frontend sont conservés dans le workspace applicatif local. Le dépôt GitHub `meyu1/Sept` sert uniquement à la documentation.
 
 ### Observations de performance
 
@@ -52,9 +52,9 @@ Les logs llama.cpp fournis le 4 décembre montrent environ 215–225 tokens/s en
 - Étudier le streaming après instrumentation et validation du flux synchrone.
 
 ### 5. Revue après publication
-- Le code API TEST et le frontend sont déjà présents sur GitHub `main` depuis `b158bef`.
+- Le code API TEST et le frontend restent dans le workspace applicatif local.
 - Le workspace local et le dépôt documentaire GitHub sont distincts.
-- Dropbox reste une bibliothèque de consultation maintenue par l'utilisateur; ne pas la modifier.
+- Les copies de consultation restent distinctes du workspace actif et ne sont pas modifiées pendant les travaux documentaires.
 - Vérifier Host/Origin, CORS et le lancement à un seul worker avant tout usage au-delà de la machine locale.
 - Conserver PROD hors ligne jusqu'à décision explicite.
 
@@ -62,8 +62,8 @@ Les logs llama.cpp fournis le 4 décembre montrent environ 215–225 tokens/s en
 Ne mettre à jour ce document que lorsqu'une prochaine action concrète ou un état vérifié change.
 ## Garde-fous
 
-- **Ne jamais utiliser `D:\\SEPT`.** Ce chemin est abandonné : ne pas le lire, modifier, auditer, tester ou synchroniser.
-- Racine active unique : `C:\\Users\\Seb\\Documents\\Codex\\SEPT`.
+- Les chemins du projet doivent être résolus depuis le workspace actif; ne pas réintroduire de chemins absolus historiques.
+- Workspace actif unique : workspace local SEPT.
 - Ne pas modifier les bases persistantes PROD/TEST pour les essais.
 - Ne pas lancer de tests susceptibles d'écrire dans une base réelle.
 - Ne pas exécuter `git reset --hard`, `git clean` ni un checkout global.

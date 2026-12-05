@@ -1,9 +1,9 @@
 # SEPT — contrat Frontend / Backend V1
 
-**Version :** 1.0 — proposition retenue pour guider l'implémentation  
-**Date :** 3 décembre 2026  
+**Version :** 1.0 — contrat de l'implémentation locale TEST  
+**Mise à jour :** 5 décembre 2026  
 **Dépôt :** `meyu1/Sept`, branche `main`  
-**Statut :** contrat V1 implémenté localement pour TEST et premier échange réel depuis SeptGPT validé le 4 décembre 2026. Le frontend Vite, le proxy /api, Uvicorn et llama.cpp ont fonctionné ensemble; un second message a poursuivi le même fil. Le dépôt de documentation ne contient pas le code API/frontend. Le rechargement navigateur, la relecture complète après rechargement, les tests de déconnexion/timeout et la revue Host/Origin/CORS restent à valider.
+**Statut :** routes et frontend implémentés localement pour TEST; premier échange réel validé le 4 décembre 2026. La validation complète reste partielle : rechargement du navigateur, essais multi-conversations, timeout/déconnexion et revue Host/Origin restent ouverts. Le frontend Vite, le proxy /api, Uvicorn et llama.cpp ont fonctionné ensemble; un second message a poursuivi le même fil. Le dépôt de documentation ne contient pas le code API/frontend. Le rechargement navigateur, la relecture complète après rechargement, les tests de déconnexion/timeout et la revue Host/Origin/CORS restent à valider.
 
 > Ce document définit la frontière entre le frontend React/assistant-ui et le backend SEPT. Le contrat correspond à une implémentation locale TEST des trois routes dans `api_server.py`; le premier parcours réel frontend/API/moteur a été validé depuis le navigateur. L'implémentation applicative n'est pas hébergée dans ce dépôt documentaire. `run_turn()` reste la référence pour les comportements métier.
 
@@ -37,7 +37,7 @@ Comportements observés dans le code :
 
 Le schéma SQLite contient un `message_id` entier stable, un `ordinal`, un `role`, un `content` et un `created_at` UTC pour chaque message. La conversation expose notamment `conversation_id`, `title`, `started_at`, `ended_at` et `forgotten_at`. Il n'existe pas de colonne `updated_at` sur la conversation dans le schéma de référence inspecté. L'API TEST dérive sa base et son schéma de l'emplacement de `api_server.py`; ses valeurs llama.cpp sont `http://127.0.0.1:9931`, modèle `gpt-oss-20b`, contexte 65 536, sortie 4 096, marge 1 024 et timeout 300 secondes.
 
-Ces éléments sont des constats du code et du schéma. Les routes et DTO décrits ci-dessous sont implémentés localement pour TEST; le lancement du serveur HTTP et l'intégration frontend ne le sont pas.
+Ces éléments sont des constats du code et du schéma. Les trois routes et les DTO correspondants sont implémentés localement pour TEST; un premier parcours HTTP réel via Uvicorn, Vite et llama.cpp a été observé le 4 décembre. Cela ne valide pas toutes les branches d'erreur ni les cas de rechargement.
 
 ## 3. Décision de création d'une conversation
 
@@ -59,7 +59,7 @@ Le frontend ne fabrique jamais un identifiant de conversation permanent.
 
 Préfixe : `/api/v1`  
 Transport : HTTP local, JSON UTF-8.  
-Écoute prévue : `127.0.0.1`. Le module expose une application FastAPI, mais ne configure ni ne démarre Uvicorn.
+Écoute observée : `127.0.0.1:8000` lors de l'essai réel du 4 décembre. Le module expose l'application FastAPI sans démarrage automatique; Uvicorn l'a servie sur loopback.
 
 | Méthode | Route | Fonction | État |
 |---|---|---|---|
@@ -310,7 +310,7 @@ En V1, l'adaptateur ne fournit pas `setMessages`, `onEdit`, `onDelete`, `onReloa
 
 `onRefetchThread` signifie relire l'état sauvegardé; il ne doit pas être confondu avec `onReload`, qui correspond à une régénération.
 
-Le frontend met à jour le tableau `messages` fourni au runtime à partir des réponses API. Il ne transforme pas une modification locale optimiste en écriture persistante. L'usage exact des callbacks sera vérifié contre la version installée `@assistant-ui/react@0.15.38` pendant l'intégration; les déclarations installées priment sur les exemples de documentation d'une autre version.
+Le frontend met à jour le tableau `messages` fourni au runtime à partir des réponses API. Il ne transforme pas une modification locale optimiste en écriture persistante. Le build rapporté valide la compilation TypeScript et Vite avec `@assistant-ui/react@0.15.38`; le rechargement navigateur et la navigation répétée entre plusieurs fils restent à vérifier.
 
 ### État d'implémentation — 4 décembre 2026
 
@@ -356,7 +356,7 @@ Ces éléments feront l'objet de décisions et de contrats complémentaires lors
 
 ## 12. Critères d'acceptation V1
 
-Le contrat sera considéré implémenté seulement après vérification des points suivants :
+L'implémentation existe localement pour TEST, mais le jalon de validation complète n'est pas atteint. Les points ci-dessous distinguent l'état démontré et les validations restantes :
 
 1. La liste et le détail des conversations ne modifient aucune base.
 2. Les conversations oubliées ne sont pas exposées par les routes ordinaires.
@@ -375,19 +375,19 @@ Le contrat sera considéré implémenté seulement après vérification des poin
 
 ## 13. Points explicitement non validés
 
-- Le fichier `api_server.py` n'est pas encore présent sur GitHub; l'implémentation FastAPI existe seulement dans le checkout local TEST.
-- Les handlers ont été appelés directement sur une base temporaire; l'application n'a pas été lancée via ASGI et les routes ne sont pas encore exercées par HTTP.
-- La sélection de PROD, la configuration loopback/Host/Origin et l'intégration proxy/frontend restent à faire.
-- La gestion d'une déconnexion/timeout pendant un tour doit être testée avec le serveur ASGI choisi.
-- La conversion `MessageDto` vers `ThreadMessageLike` compile avec la version installée; l'adaptateur `ExternalStoreAdapter` complet et ses callbacks restent à implémenter et tester contre `@assistant-ui/react@0.15.38`.
-- Un premier test d'intégration réel API/frontend/moteur SEPT a été effectué depuis le navigateur le 4 décembre 2026. Un second message a poursuivi la même conversation. Le rechargement navigateur, les tests systématiques de plusieurs fils, les déconnexions/timeout et toutes les branches d'erreur HTTP restent non validés.
+- Le fichier `api_server.py` et le frontend ne sont pas hébergés dans le dépôt documentaire GitHub; ils existent dans le workspace applicatif local.
+- L'intégration frontend/API/moteur a été exercée en HTTP réel via Uvicorn/Vite; le rechargement navigateur et la relecture du fil après rechargement restent à valider.
+- La séparation de plusieurs conversations indépendantes n'a pas été vérifiée systématiquement.
+- La configuration Host/Origin, les limites d'exposition et les essais HTTP des branches d'erreur restent à valider avant tout usage au-delà de la machine locale.
+- Timeout, déconnexion et comportement d'une requête qui termine côté serveur après perte de la réponse n'ont pas fait l'objet d'une validation d'intégration documentée.
+- Les tests backend cités ici portent sur des bases temporaires et `run_turn()` simulé; ils ne remplacent pas les validations HTTP réelles ni les tests encore ouverts.
 
 ## 14. Références de projet
 
-- [Architecture opérationnelle](../ARCHITECTURE.md)
-- [Décisions](../DECISIONS.md), notamment D-022 à D-024
-- [Plan de l'interface](../UI_PLAN.md)
+- [Architecture opérationnelle](../architecture/ARCHITECTURE.md)
+- [Plan de l'interface](UI_PLAN.md)
 - [Audit de l'architecture interface](INTERFACE_ARCHITECTURE_AUDIT.md)
+- Les décisions retenues sont résumées dans [UI_PLAN.md](UI_PLAN.md); aucun fichier séparé de décisions ne fait partie de la structure documentaire actuelle.
 - Code de référence : `Sept/serv_test/scripts/sept_chat.py` et `Sept/serv_prod/scripts/sept_chat.py`
 - Schéma de référence : `Sept/serv_test/memory/schema.sql` et schéma homologue PROD
 

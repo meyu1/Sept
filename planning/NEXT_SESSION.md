@@ -82,3 +82,31 @@ Ne mettre à jour ce document que lorsqu'une prochaine action concrète ou un é
 4. l'état courant — état opérationnel courant.
 5. `ROADMAP.md` — priorités projet.
 6. [UI_PLAN.md](../frontend/UI_PLAN.md) — décisions d'interface retenues.
+
+### 6. Étudier l'extraction autonome des souvenirs
+Objectif : comprendre pourquoi certains échanges déclenchent une mémorisation (par exemple un événement lié à une question technique) alors que des informations personnelles explicites, communiquées naturellement sans demande de mémorisation (ex. préférence pour le chocolat le matin), ne produisent pas de fait persistant visible.
+
+- Cartographier le parcours réel d'une information : message brut → déclenchement → détection/candidats → extraction et classification → validation/filtrage → écriture SQLite avec provenance → récupération en nouvelle conversation.
+- Examiner les trois scripts Python impliqués et identifier précisément les responsabilités, conditions de déclenchement, critères de sélection et éventuelles pertes d'information à chaque étape.
+- Distinguer les types de sorties : fait durable (`fact`), préférence, contrainte, événement (`event`), correction/évolution d'un souvenir existant et résumé V3. Ne pas supposer que ces catégories existent déjà dans le schéma : vérifier l'implémentation actuelle.
+- Construire une petite matrice de tests contrôlés : question sans fait nouveau, information personnelle donnée naturellement, préférence, information répétée, correction d'un fait et information purement contextuelle.
+- Pour chaque essai, vérifier les messages sources, la provenance, les lignes réellement écrites en DB et le rappel dans une conversation indépendante. Ne pas confondre présence dans l'historique brut, résumé V3, événement et souvenir durable.
+- Chercher pourquoi l'extracteur sélectionne certains éléments et en ignore d'autres, puis proposer une amélioration minimale et mesurable. Ne pas réécrire l'architecture ni modifier SQLite avant d'avoir localisé le comportement.
+- Critère de progression : SEPT doit pouvoir produire lui-même des faits persistants pertinents à partir de conversations ordinaires, sans insertion manuelle via `sept_memory.py add`, avec provenance vérifiable.
+
+### 7. Pistes de recherche — environnement, identité et mémoire de soi
+Étudier les approches et références avant de décider d'une évolution. Objectif : reprendre des idées utiles sans remplacer l'architecture locale existante ni intégrer un framework clé en main.
+
+- **Conscio (LibertAI Labs)** — état interne persistant, mémoire/provenance, attention aux événements, auto-observation et traces vérifiables. Références : [README GitHub](https://github.com/Libertai/conscio/blob/main/README.md) et [présentation](https://labs.libertai.io/conscio/).
+- **OpenRook** — identité évolutive, historique relationnel, mémoire inter-conversations, observations de soi et état interne consultable. Référence : [dépôt GitHub](https://github.com/balfiky/openrook).
+- **Evidence for Limited Metacognition in LLMs (2025)** — examiner les limites et conditions de l'auto-évaluation des modèles.
+- **What large language models know and what people think they know (2025)** — examiner la calibration de confiance et l'écart entre explication convaincante et fiabilité.
+
+Pistes architecturales à évaluer progressivement :
+1. **Self-model** : description structurée et vérifiable de SEPT et de son environnement.
+2. **Observation** : capacité de consulter l'installation, les processus, fichiers et services via des outils contrôlés.
+3. **Mémoire de soi** : historique des découvertes, provenance, dates et changements.
+4. **Réflexion** : comparaison entre connaissances mémorisées et observations actuelles, détection des contradictions et correction traçable.
+
+Prototype initial envisagé : permettre à SEPT de découvrir et décrire son environnement local, puis de vérifier après redémarrage si ses connaissances restent exactes. Commencer petit, avec des observations en lecture seule et des tests objectifs. Ne pas présenter ces travaux comme une recherche de conscience; viser l'observabilité, la continuité et la fiabilité.
+

@@ -1,6 +1,6 @@
 # SEPT — Schéma mémoire SQLite : état courant
 
-**Mise à jour :** 2 décembre 2026. Cette section fait foi pour l'état courant ; les sections datées ci-dessous sont conservées comme historique des étapes précédentes.
+**Mise à jour :** 5 décembre 2026. Les sections « Référence », « Cycle V3/V4 », « Migration 004 » et « Validation et limites » ci-dessus décrivent l'état courant étayé par le code et les tests existants. La chronologie datée plus bas est conservée comme historique; ses anciens libellés « état actuel » décrivent l'étape du 1er décembre et ne remplacent pas cette référence.
 
 ## Référence
 
@@ -45,7 +45,7 @@ Les sections ci-dessous consignent les validations historiques du schéma V2, de
 
 
 
-## ÉTAT DE PRODUCTION LOCALE — 1er décembre 2026
+## Historique — état de production locale au 1er décembre 2026
 
 La migration V3 a été appliquée à la base locale après un dry-run réussi sur clone.
 
@@ -61,7 +61,7 @@ Le cycle applicatif décrit plus haut est donc maintenant relié à une base de 
 
 ---
 
-## ÉTAT ACTUEL — 1er décembre 2026 : cycle V3 complet jusqu'à l'injection au chat
+## Historique — état au 1er décembre 2026 : cycle V3 complet jusqu'à l'injection au chat
 
 Le stockage V3 n'est plus seulement écrit : le chat lit désormais le résumé actif et l'utilise comme contexte dérivé.
 
@@ -81,7 +81,7 @@ Le stockage V3 n'est plus seulement écrit : le chat lit désormais le résumé 
 
 ---
 
-## ÉTAT ACTUEL — 1er décembre 2026 : génération et stockage V3 utilisés par le chat
+## Historique — état au 1er décembre 2026 : génération et stockage V3 utilisés par le chat
 
 Cette mise à jour complète les sections historiques ci-dessous. Les paragraphes indiquant que le générateur ou le store applicatif restent à implémenter ne décrivent plus l'état local validé.
 
@@ -113,7 +113,7 @@ La génération et la persistance sont intégrées, mais `sept_chat.py` **ne cha
 
 ---
 
-## ÉTAT ACTUEL — 1er décembre 2026 : V3 et runner SHA-256
+## Historique — état au 1er décembre 2026 : V3 et runner SHA-256
 
 Cette section est la référence actuelle. Les passages plus bas qui décrivent V3 ou le runner comme « à construire » sont historiques et ne décrivent plus le dépôt actuel.
 
@@ -140,7 +140,7 @@ Le stockage V3 est prêt, mais le service applicatif de génération, validation
 
 ---
 
-## MISE À JOUR — 1er décembre 2026 : runner SHA-256 après validation V3
+## Historique — mise à jour au 1er décembre 2026 : runner SHA-256 après validation V3
 
 Le runner scripts/sept_migrations.py est maintenant implémenté. Il conserve les lignes V1/V2 comme marqueurs de lignée avec un checksum NULL, découvre les migrations évolutives à partir de V3, calcule le SHA-256 des octets exacts appliqués, inscrit nom/version/empreinte dans schema_migrations au sein de la transaction et vérifie le fichier à chaque ouverture. Un fichier modifié, absent, un historique non contigu ou des métadonnées incohérentes provoquent une erreur bloquante. Les ouvertures depuis sept_chat.py et sept_memory.py exécutent cette vérification ; les migrations en attente sont appliquées transactionnellement.
 
@@ -148,7 +148,7 @@ Six tests ciblés couvrent le calcul SHA-256 réel, l'inscription cohérente au 
 
 ---
 
-## MISE À JOUR — 1er décembre 2026 : intégration applicative partielle
+## Historique — mise à jour au 1er décembre 2026 : intégration applicative partielle
 
 Cette section actualise la portée des validations décrites plus bas. Les anciennes sections restent conservées comme historique de l'étape SQL du 30 novembre.
 
@@ -167,7 +167,7 @@ Le runner Python scripts/sept_migrations.py calcule le SHA-256 réel des octets 
 
 ---
 
-# SEPT — Schéma mémoire SQLite V2
+# Historique — SEPT, schéma mémoire SQLite V2
 
 **État vérifié : 30 novembre 2026**
 

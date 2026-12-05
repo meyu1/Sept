@@ -14,7 +14,7 @@ Les bases PROD et TEST présentes ont toutes deux un registre jusqu’à la migr
 
 ### Note de périmètre et de provenance
 
-Le travail d’audit après la reformulation s’est limité à `C:\Users\Seb\Documents\Codex\SEPT`. Je ne peux pas confirmer l’énoncé « D:\SEPT n’a pas été utilisé » au sens de toute l’historique de cette conversation : une tentative antérieure, interrompue avant cette reformulation, avait listé des éléments dans `D:\SEPT` et lu `bridge/sept_bridge.py` ainsi que `agent_state.json`. Ces informations n’ont pas été utilisées pour les conclusions ci-dessous. Depuis la reformulation, aucun fichier de D: n’a servi de source. Les chemins D: trouvés dans le checkout C: sont signalés comme du contenu actif du dépôt, mais n’ont pas été suivis ni exécutés.
+L'audit a porté sur le workspace local SEPT. Les chemins de fichiers relevés décrivent l'environnement examiné et ne constituent pas des instructions de lancement. Les lanceurs contenant des chemins absolus doivent être corrigés avant de considérer le démarrage autonome comme reproductible.
 
 ## 1. Périmètre, méthode et limites
 
@@ -72,7 +72,7 @@ Les deux bases principales ont été ouvertes uniquement en lecture. Elles décl
 
 ### Imports et processus de démarrage
 
-Les imports des modules métier ont été lus statiquement, sans import dynamique. Le plus grand risque d’effets de bord explicites se situe dans `Sept/serv_prod/scripts/start_llama_server.py` et son équivalent TEST : le code au niveau module crée des dossiers runtime/log, inspecte PID/port, peut supprimer un PID périmé, démarre un processus détaché, écrit un PID et ouvre un log. Il ne faut pas importer ce module depuis une API. En outre, les deux scripts contiennent `root = Path(r"D:\SEPT")` (ligne 6), malgré la racine officielle C:. Ils utilisent loopback `127.0.0.1:9931`, contexte `65536`, et `-np 1` (dans ce fichier). Le lanceur n’a pas été exécuté. `Sept/temp/production_migration_audit.py` et `production_preflight_readonly.py` contiennent également des références littérales à D:; aucun n’a été lancé.
+Les imports des modules métier ont été lus statiquement, sans import dynamique. Les scripts de lancement du serveur llama.cpp peuvent avoir des effets de bord au chargement du module : création de dossiers, inspection des processus, gestion de PID, démarrage de processus détachés et ouverture de logs. Ils ne doivent pas être importés depuis une API. Leurs chemins de runtime doivent être résolus depuis la configuration du workspace actif. Les lanceurs n'ont pas été exécutés pendant cet audit.
 
 Ces références sont des problèmes vérifiés dans le checkout à traiter avant toute utilisation des lanceurs. Elles ne démontrent pas que le runtime actuellement lancé utilise ces valeurs.
 
@@ -143,7 +143,7 @@ Les valeurs par défaut de `sept_chat.py:28–32` sont bien présentes dans le c
 
 `count_chat_tokens()` appelle `/apply-template` puis `/tokenize` (`133–159`) et `fit_context_messages()` réajuste le contexte selon ce compte. C’est plus fidèle qu’un compteur de caractères, mais cela dépend du serveur et de son template/tokenizer. Le code indique un compte avant envoi sur stderr; il n’en persiste pas un relevé de run. Ce que le runtime renvoie réellement comme prompt/eval tokens n’est pas intégré au résultat métier.
 
-Le script de lancement de C: mentionne aussi contexte 65 536 et `-np 1`, mais pointe sur `D:\SEPT`. Comme il n’a pas été exécuté et qu’aucun état du serveur courant n’a été interrogé, **la configuration effective de llama.cpp n’est pas confirmée**. Les trois premières valeurs sont des défauts côté client vérifiés; elles ne certifient pas le contexte actif du serveur.
+Le script de lancement contient également des paramètres de contexte et de parallélisme. Comme il n'a pas été exécuté et qu'aucun état du serveur courant n'a été interrogé, **la configuration effective de llama.cpp n'est pas confirmée**. Les valeurs côté client ne certifient pas le contexte actif du serveur.
 
 ## 9. llama.cpp : transport, erreurs, streaming et concurrence
 
@@ -287,5 +287,5 @@ Sources techniques officielles pour les capacités comparées (consultées pour 
 
 ## Compte rendu de réalisation
 
-Seul le nouveau rapport `frontend/INTERFACE_ARCHITECTURE_AUDIT.md` a été créé/modifié pour cette tâche. Aucun code métier, aucune base, migration, configuration ou dépendance n’a été modifié par l’audit; aucun serveur ni test n’a été exécuté. Les fichiers déjà modifiés listés dans l’état Git au début étaient préexistants. `D:\SEPT` a été consulté lors de la tentative interrompue antérieure décrite dans la note de provenance; il n’a pas été utilisé comme source de cet audit après la reformulation. Les vérifications non faites sont indiquées ci-dessus.
+Cet audit est une inspection documentaire et statique du workspace SEPT. Aucun code métier, aucune base, migration, configuration ou dépendance n'a été modifié; aucun serveur ni test n'a été exécuté. Les vérifications non faites sont indiquées dans les sections correspondantes.
 

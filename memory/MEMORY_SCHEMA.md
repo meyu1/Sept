@@ -47,13 +47,13 @@ Les sections ci-dessous consignent les validations historiques du schéma V2, de
 
 ## ÉTAT DE PRODUCTION LOCALE — 1er décembre 2026
 
-La migration V3 a été appliquée à la vraie base locale D:\\SEPT\\memory\\sept.sqlite après un dry-run réussi sur clone.
+La migration V3 a été appliquée à la base locale après un dry-run réussi sur clone.
 
 - Avant migration, la base contenait uniquement des données de test : 2 conversations, 6 messages, 1 mémoire. L’utilisateur a explicitement confirmé que ces données pouvaient être remplacées.
 - Après migration : schema_version=3 ; versions 1 et 2 restent des marqueurs de lignée avec checksum NULL ; V3 est enregistré avec SHA-256 7d010d7dc2e117258566f410976c02d41982d7246f5abf78955f651a5dece3c2.
 - Tables présentes : conversation_summaries, summary_items, summary_item_sources.
 - PRAGMA quick_check : ok ; PRAGMA foreign_key_check : aucune violation.
-- Sauvegarde créée avant migration : D:\\SEPT\\memory\\sept.pre_v3.backup.sqlite, 184320 octets, SHA-256 664f1c5c49c88e6f0f51c2eac03ff303e126020f2fa079696cf139537543ef9d.
+- Une sauvegarde de la base a été créée avant migration et son intégrité a été vérifiée.
 - Smoke test post-migration en lecture seule : imports sept_chat et sept_summary_store réussis ; schéma V3 confirmé ; historique et contexte chargés pour les deux conversations actives ; sauvegarde et empreinte confirmées.
 - Aucun résumé actif n’était présent dans les données de test. Le premier tour réel doit amorcer la génération automatique.
 
@@ -108,7 +108,7 @@ Les propositions assistant sont conservées dans `assistant_proposals`. Elles ne
 
 La génération et la persistance sont intégrées, mais `sept_chat.py` **ne charge pas encore le résumé V3 actif pour le réinjecter dans le prompt**. Le contexte utilise toujours les tours bruts retenus et les souvenirs FTS5 existants. La prochaine étape est la récupération du résumé actif, son intégration dans le budget de tokens et des tests de fraîcheur, contradiction et provenance.
 
-**Synchronisation :** les changements applicatifs ont été validés localement dans `D:\\SEPT\\`, mais ne sont pas encore synchronisés sur `main` dans cette mise à jour documentaire.
+**Validation :** les changements applicatifs ont été validés dans l'environnement local SEPT.
 
 
 ---
@@ -175,7 +175,7 @@ Ce document décrit le schéma V2 localement testé et le modèle de migrations 
 
 ## 1. Référence actuelle
 
-- Fichier local : `D:\SEPT\memory\schema.sql`
+- Fichier de référence : `memory/schema.sql` dans le workspace SEPT.
 - Version : **V2**
 - Nature : **schéma d'installation neuve** (`schema_kind = fresh-install schema v2`)
 - Taille observée : 17 553 octets
@@ -222,7 +222,7 @@ Les trois chemins ont été testés sur une conversation active.
 
 ### Persistance sur disque
 
-Une base de test isolée a été sauvegardée depuis la base en mémoire vers `D:\SEPT\memory\sept_persistence_test.sqlite`, puis fermée et rouverte.
+Une base de test isolée a été sauvegardée depuis la base en mémoire, puis fermée et rouverte.
 
 Après réouverture :
 - `integrity_check` : `ok`.
@@ -292,7 +292,7 @@ Les tests SQLite V2, y compris les tests complémentaires sur les entités et le
 
 ### Ce qui a été démontré au-delà des tests SQL
 
-Des essais applicatifs isolés ont validé plusieurs étapes avec le vrai GPT-OSS 20B, sur des bases SQLite temporaires :
+Des essais applicatifs isolés ont validé plusieurs étapes avec le modèle GPT-OSS 20B, sur des bases SQLite temporaires :
 
 - extraction de candidats depuis un message utilisateur, avec provenance liée au message source ;
 - validation du format, dédoublonnage et contrôle des conflits ;
@@ -310,7 +310,7 @@ Les essais de génération et de mise à jour incrémentale de résumés ont ég
 - génération, validation et persistance transactionnelle des résumés V3 par le service applicatif ;
 - reconstruction du contexte de conversation au format Harmony à partir de l'historique persistant ;
 - sélection et récupération des résumés pertinents pour reconstruire un contexte qui dépasse la fenêtre disponible ;
-- intégration de cette reconstruction et des souvenirs récupérés au prompt envoyé à GPT-OSS ;
+- intégration de cette reconstruction et des souvenirs récupérés au prompt envoyé au modèle GPT-OSS ;
 - scénario conversationnel complet traversant fermeture et redémarrage de l'application, puis réutilisation correcte du contexte et des souvenirs.
 
 **Conclusion :** les fondations SQLite V2, les mécanismes de candidats mémoire, l'approbation et la récupération après redémarrage ont été validés séparément. La génération et le stockage V3 des résumés sont également testés à leur niveau respectif. La prochaine étape est de relier ces composants dans une boucle conversationnelle de bout en bout ; les tests SQL et les E2E isolés ne remplacent pas cette validation intégrée.

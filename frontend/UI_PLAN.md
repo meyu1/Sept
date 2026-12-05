@@ -17,7 +17,7 @@
 - **Contrat API :** `GET /api/v1/threads`, `GET /api/v1/threads/{thread_id}`, `POST /api/v1/turns`; voir le document de contrat.
 - **Déploiement :** entièrement local, sans cloud ni API externe.
 
-Le framework retenu localement est FastAPI 0.165.1 dans l'environnement `env\sept`. L'application FastAPI existe dans `Sept/serv_test/scripts/api_server.py`; son lancement HTTP n'est pas encore configuré.
+L'API FastAPI existe dans `Sept/serv_test/scripts/api_server.py` et a été servie par Uvicorn sur `127.0.0.1:8000` lors de la validation locale du 4 décembre. Le module ne démarre pas le serveur automatiquement. La version FastAPI 0.165.1 est une version rapportée localement, non déduite des fichiers versionnés.
 
 ## 2. Répartition des responsabilités
 
@@ -53,7 +53,7 @@ Le frontend ne lit pas SQLite, ne reconstruit pas le contexte, ne recherche pas 
 - [ ] Vérifier l'état réel du dépôt actif et les fichiers non suivis/modifiés avant toute modification.
 - [x] Vérifier les outils et versions Node.js/npm ainsi que les dépendances déjà présentes dans le workspace SEPT.
 - [x] Déterminer le dossier frontend et la méthode d'installation isolée, sans installation globale ni modification du PATH.
-- [x] Créer le scaffold Vite React/TypeScript local et installer `@assistant-ui/react@0.15.38` (non encore intégré au runtime).
+- [x] Créer le frontend Vite React/TypeScript et intégrer `@assistant-ui/react@0.15.38` avec `useExternalStoreRuntime`.
 - [ ] Ne pas importer le lanceur llama.cpp depuis l'API : ses effets de bord sont documentés dans l'audit.
 
 ### Phase 1 — API locale en lecture seule
@@ -88,10 +88,7 @@ Le frontend ne lit pas SQLite, ne reconstruit pas le contexte, ne recherche pas 
 ### Phase 4 — Validation TEST puis activation PROD
 
 - [x] Effectuer le premier échange réel via le service TEST; poursuivre la validation sur TEST.
-- [ ] Utiliser uniquement des bases temporaires isolées pour les tests automatisés.
-- [ ] Ne jamais lancer un test sur une base persistante réelle.
-- [ ] N'activer PROD qu'après validation et sélection explicite.
-- [ ] Ne modifier aucun schéma SQLite sans besoin démontré et décision séparée.
+Garde-fous de cette phase : tests automatisés uniquement sur bases temporaires isolées; aucun test sur les bases PROD/TEST persistantes; PROD reste désactivée jusqu'à validation et sélection explicite; tout changement de schéma SQLite exige un besoin démontré et une décision séparée.
 
 ### Phase 5 — Cockpit d'inspection
 

@@ -49,7 +49,7 @@ Le client SEPT utilise par défaut :
 - Réserve de réponse : 4 096 tokens
 - Marge : 1 024 tokens
 
-Le client appelle les endpoints llama.cpp nécessaires au formatage et au comptage des tokens, puis `/v1/chat/completions`. Les requêtes de complétion sont actuellement non-streaming (`stream=False)).
+Le client appelle les endpoints llama.cpp nécessaires au formatage et au comptage des tokens, puis `/v1/chat/completions`. Les requêtes de complétion sont actuellement non-streaming (`stream=False).
 
 ### Configuration du lanceur
 
@@ -94,7 +94,7 @@ Les GET ouvrent SQLite en `mode=ro` et activent `PRAGMA query_only=ON`; les conv
 
 Le proxy Vite et un premier échange HTTP réel depuis le frontend jusqu'à llama.cpp ont été validés localement. Le contrôle Host/Origin, la revue CORS et la validation du rechargement navigateur restent à faire. Le verrou ne coordonne pas plusieurs processus Uvicorn; le déploiement doit rester à un seul worker jusqu'à ajout d'une coordination interprocessus. PROD n'est pas sélectionnable par cette implémentation.
 
-Le carnet de route et les constats détaillés sont conservés dans [l'audit interface](../frontend/INTERFACE_ARCHITECTURE_AUDIT.md), [le contrat Frontend/Backend](../frontend/FRONTEND_BACKEND_CONTRACT.md) et [UI_PLAN.md](UI_PLAN.md).
+Le carnet de route et les constats détaillés sont conservés dans [l'audit interface](../frontend/INTERFACE_ARCHITECTURE_AUDIT.md), [le contrat Frontend/Backend](../frontend/FRONTEND_BACKEND_CONTRACT.md) et [UI_PLAN.md](../frontend/UI_PLAN.md).
 
 ## 8. Périmètre du dépôt documentaire
 
@@ -121,7 +121,7 @@ Le frontend détient uniquement l'état temporaire de présentation. Les IDs de 
 
 ## 10. Principes d'implémentation de l'API
 
-- Implémenté localement pour TEST : FastAPI, GET threads, GET détail, POST turns et réponses d'erreur selon [le contrat V1](frontend/FRONTEND_BACKEND_CONTRACT.md).
+- Implémenté localement pour TEST : FastAPI, GET threads, GET détail, POST turns et réponses d'erreur selon [le contrat V1](../frontend/FRONTEND_BACKEND_CONTRACT.md).
 - Les GET utilisent une connexion SQLite distincte en `mode=ro` + `query_only`; aucune initialisation ni migration n'est appelée par les routes GET.
 - Le POST réutilise `run_turn()` et préserve son traitement best-effort des résumés; le verrou global de processus refuse une génération concurrente.
 - Import et appels directs des handlers vérifiés avec une base temporaire; le succès POST a utilisé un `run_turn()` simulé. Aucun appel au moteur ou à une base persistante n'a eu lieu.

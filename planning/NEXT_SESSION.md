@@ -7,7 +7,7 @@
 
 ## État actuel — 4 décembre 2026
 
-Le socle CLI/mémoire reste présent : services PROD/TEST séparés, schéma V4, résumés V3, provenance V4 et migrations protégées par SHA-256. Les tests précédemment rapportés restent documentés dans STATE.md.
+Le socle CLI/mémoire reste présent : services PROD/TEST séparés, schéma V4, résumés V3, provenance V4 et migrations protégées par SHA-256. Le dernier résultat de tests rapporté (69 tests réussis le 2 décembre) est récapitulé dans [ROADMAP.md](ROADMAP.md), section 2; aucun nouveau test n'a été exécuté pour cette mise à jour documentaire.
 
 ### Interface SeptGPT — jalon terminé
 
@@ -81,4 +81,4 @@ Ne mettre à jour ce document que lorsqu'une prochaine action concrète ou un é
 3. `../frontend/UI_PLAN.md` — phases d'implémentation et cases de suivi.
 4. l'état courant — état opérationnel courant.
 5. `ROADMAP.md` — priorités projet.
-6. les décisions retenues — décisions acceptées, dont D-022 à D-024.
+6. [UI_PLAN.md](../frontend/UI_PLAN.md) — décisions d'interface retenues.

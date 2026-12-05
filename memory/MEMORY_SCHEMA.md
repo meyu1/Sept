@@ -32,7 +32,8 @@ La vue memories_with_live_summary_source et les déclencheurs associés maintien
 
 - Le test de schéma courant vérifie schema_version = 4 et quatre entrées dans le registre des migrations.
 - Les tests du chat, des migrations, de génération et de stockage utilisent des bases SQLite temporaires.
-- Le runtime local a été inspecté en lecture seule après le déplacement ; les bases PROD et TEST sont distinctes.
+- Vérification en lecture seule le 5 décembre 2026 : PROD et TEST indiquent `schema_version = 4` et les migrations 1 à 4. Les empreintes des fichiers 003/004 correspondent aux registres des deux bases : 003 `7d010d7dc2e117258566f410976c02d41982d7246f5abf78955f651a5dece3c2`, 004 `b3f4baa459f5c1af90cfc8dba9f909fe80dfeeb638c5baeecb4a9f2a8b1236d7`. Seules les métadonnées et le registre ont été lus; aucun contenu de conversation, mémoire ou résumé n'a été consulté.
+- Le runtime local avait aussi été inspecté en lecture seule après le déplacement; PROD et TEST restent des bases distinctes.
 - Le présent travail documentaire n'a pas réexécuté la suite de tests.
 - La qualité des résumés sur de longues conversations réelles et les scénarios complexes d'oubli multi-sources restent à observer.
 

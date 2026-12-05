@@ -24,7 +24,8 @@
 
 - L'utilisateur a rapporté `Ran 69 tests in 8.476s — OK` le 2 décembre 2026.
 - Le smoke test récent a consommé 191 tokens sur un budget d'entrée de 60 416 tokens.
-- Les empreintes SHA-256 des migrations 003 et 004 en PROD correspondent au registre.
+- Vérification en lecture seule le 5 décembre : schéma V4 et registre migrations 1–4 dans PROD et TEST; les SHA-256 des fichiers 003/004 correspondent aux deux registres.
+- Aucun test n'a été relancé pendant l'audit documentaire.
 - Les migrations 003/004 des deux services sont en LF dans le working tree.
 
 Ces validations sont locales et rapportées. Aucun workflow GitHub Actions n'est présent sur main ; aucun résultat CI courant ne doit être revendiqué.

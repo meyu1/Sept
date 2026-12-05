@@ -1,8 +1,8 @@
 # SEPT — interface graphique locale
 
 **Mise à jour :** 5 décembre 2026  
-**Statut :** jalon interface SeptGPT terminé : frontend, API locale TEST et moteur llama.cpp raccordés; premier échange réel depuis l'interface réussi et second message poursuivi dans le même fil. Application synchrone/non-streaming; rechargement/persistance graphique, identité, mémoire et instrumentation de latence restent à valider. Code API TEST et frontend versionnés sur GitHub `main` depuis le commit `b158bef`.  
-**Références :** [Contrat Frontend / Backend V1](FRONTEND_BACKEND_CONTRACT.md) · [Audit architecture interface et cockpit](INTERFACE_ARCHITECTURE_AUDIT.md)
+**Statut :** jalon interface SeptGPT terminé : frontend, API locale TEST et moteur llama.cpp raccordés; premier échange réel depuis l'interface réussi et second message poursuivi dans le même fil. Application synchrone/non-streaming; rechargement/persistance graphique, identité, mémoire et instrumentation de latence restent à valider. Le code API TEST et le frontend sont conservés dans le workspace applicatif local.
+
 
 ## 1. Décisions retenues
 
@@ -80,7 +80,7 @@ Le frontend ne lit pas SQLite, ne reconstruit pas le contexte, ne recherche pas 
 - [x] Intégrer `useExternalStoreRuntime` dans `SeptRuntimeProvider` et exposer le store aux composants avec `useSeptUiStore()`.
 - [x] Construire la première interface claire SeptGPT : logo, sidebar, création/sélection de conversations, fil, saisie et états de chargement/erreur.
 - [x] Vérifier le build le 3 décembre 2026 : `tsc -b && vite build` réussi; avertissement Vite non bloquant sur un chunk JavaScript >500 Ko minifié.
-- [x] Versionner le frontend local sur GitHub après revue ciblée (commit `b158bef`).
+- [x] Conserver le frontend dans le workspace applicatif local.
 - [ ] Ajouter le rendu Markdown et code.
 - [ ] Vérifier les changements de conversation et les réponses tardives sans mélanger les fils.
 - [x] Valider un premier échange réel depuis SeptGPT via l'API TEST et llama.cpp; un second message a poursuivi le même fil.
@@ -111,12 +111,12 @@ Le frontend ne lit pas SQLite, ne reconstruit pas le contexte, ne recherche pas 
 
 Le contrat [FRONTEND_BACKEND_CONTRACT.md](FRONTEND_BACKEND_CONTRACT.md) correspond à l'API FastAPI TEST dans `Sept/serv_test/scripts/api_server.py`. Le premier échange réel depuis SeptGPT a été effectué le 4 décembre 2026 via Uvicorn, Vite et llama.cpp. Un second message a poursuivi le même fil. Les tests directs sur base temporaire et `run_turn()` simulé restent des validations unitaires distinctes de ce premier test réel.
 
-Le frontend et l'API sont versionnés sur GitHub `main`; les versions locales observées sont : Vite 8.4.1, React 19.3.1, TypeScript 7.0.2 et `@assistant-ui/react@0.15.38`. Le rechargement navigateur et la relecture complète du fil restent à vérifier.
+Le frontend et l'API sont conservés dans le workspace applicatif local; les versions locales observées sont : Vite 8.4.1, React 19.3.1, TypeScript 7.0.2 et `@assistant-ui/react@0.15.38`. Le rechargement navigateur et la relecture complète du fil restent à vérifier.
 
 ## 5. Garde-fous non négociables
 
-- Racine active unique : `C:\\Users\\Seb\\Documents\\Codex\\SEPT`.
-- `D:\\SEPT` est abandonné et ne doit jamais être utilisé.
+- Workspace actif unique : workspace local SEPT.
+- Les chemins du projet doivent être résolus depuis la configuration du workspace actif, sans dépendance à un emplacement historique.
 - Pas de cloud, de backend hébergé ni d'appel direct du navigateur vers llama.cpp.
 - Pas d'accès SQLite depuis le frontend.
 - Pas de migration ou d'écriture via les routes GET.

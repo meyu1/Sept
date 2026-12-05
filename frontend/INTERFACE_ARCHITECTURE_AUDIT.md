@@ -6,6 +6,9 @@
 
 ## Synthèse exécutive
 
+> **Périmètre temporel :** cet audit décrit l'inspection technique préalable menée au 3 décembre 2026. Ses recommandations initiales sont un instantané antérieur à l'implémentation de l'interface. Pour l'état courant, se reporter à l'[architecture opérationnelle](../architecture/ARCHITECTURE.md), au [contrat Frontend/Backend](FRONTEND_BACKEND_CONTRACT.md) et au [plan UI](UI_PLAN.md). Les conclusions d'audit sur les comportements non implémentés (streaming, annulation, traçabilité historique) restent des limites valides tant qu'elles ne sont pas explicitement levées.
+
+
 Le CLI et son orchestration sont séparés dans une certaine mesure : `sept_chat.py:run_turn()` regroupe le chargement du contexte, l’appel au modèle et la persistance. Une API pourrait donc réutiliser cette fonction sans recopier l’orchestration. En revanche, il s’agit aujourd’hui d’un parcours synchrone, qui ouvre une connexion SQLite modifiable et appelle la génération bloquante. Les fonctions d’ouverture initialisent le schéma et appliquent les migrations. Réutiliser telles quelles ces fonctions pour une inspection HTTP en GET ne garantit donc ni lecture seule ni absence de migration.
 
 Les bases PROD et TEST présentes ont toutes deux un registre jusqu’à la migration 4 (schéma déclaré version 4); les sommes SHA-256 des migrations 003 et 004 du checkout correspondent à celles enregistrées. Leur contenu métier n’a pas été lu. Les fonctions de recherche de mémoire interrogent FTS5, mais le CLI ne conserve pas de trace par génération du contexte sélectionné, des exclusions, du prompt final ou de la réponse brute du moteur. Les diagnostics rétrospectifs exacts sont donc limités.

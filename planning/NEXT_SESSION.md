@@ -7,7 +7,7 @@
 
 ## État actuel — 4 décembre 2026
 
-Le socle CLI/mémoire reste présent : services PROD/TEST séparés, schéma V4, résumés V3, provenance V4 et migrations protégées par SHA-256. Le dernier résultat de tests rapporté (69 tests réussis le 2 décembre) est récapitulé dans [ROADMAP.md](ROADMAP.md), section 2; aucun nouveau test n'a été exécuté pour cette mise à jour documentaire.
+Le socle CLI/mémoire reste présent : services PROD/TEST séparés, schéma V4, résumés V3, provenance V4 et migrations protégées par SHA-256. Vérification en lecture seule le 5 décembre : les deux bases indiquent V4, leurs registres 1–4 correspondent aux fichiers 003/004; aucun contenu métier SQLite n'a été lu. Le dernier résultat de tests rapporté (69 tests réussis le 2 décembre) est récapitulé dans [ROADMAP.md](ROADMAP.md), section 2; aucun nouveau test n'a été exécuté pour cette mise à jour documentaire.
 
 ### Interface SeptGPT — jalon terminé
 

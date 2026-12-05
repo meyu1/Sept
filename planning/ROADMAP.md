@@ -51,7 +51,7 @@ Ces validations sont locales et rapportées. Aucun workflow GitHub Actions n'est
 - [ ] Instrumenter la latence autour de llama.cpp. Les logs fournis montrent environ 215–225 tokens/s en génération; la latence ressentie existait déjà avant l'API et sa cause n'est pas encore identifiée.
 - [ ] Étudier le streaming après instrumentation et validation du parcours synchrone.
 
-Le contrat d'échange est [FRONTEND_BACKEND_CONTRACT.md](../frontend/FRONTEND_BACKEND_CONTRACT.md); le suivi détaillé est [UI_PLAN.md](../frontend/UI_PLAN.md); l'état opérationnel est l'état détaillé du projet. Le code de l'API et du frontend est conservé dans le workspace applicatif local. Le jalon interface fonctionnelle est terminé; les validations de persistance après rechargement, identité, mémoire, sécurité et instrumentation restent ouvertes.
+Le contrat d'échange est [FRONTEND_BACKEND_CONTRACT.md](../frontend/FRONTEND_BACKEND_CONTRACT.md); le suivi détaillé est [UI_PLAN.md](../frontend/UI_PLAN.md); l'état opérationnel et la prochaine reprise sont décrits dans [NEXT_SESSION.md](NEXT_SESSION.md) et [ARCHITECTURE.md](../architecture/ARCHITECTURE.md). Le code de l'API et du frontend est conservé dans le workspace applicatif local. Le jalon interface fonctionnelle est terminé; les validations de persistance après rechargement, identité, mémoire, sécurité et instrumentation restent ouvertes.
 ## 4. Dettes techniques avant ou pendant le chantier GUI
 
 - [ ] Vérifier que le lanceur llama.cpp résout ses chemins depuis la configuration du workspace actif.

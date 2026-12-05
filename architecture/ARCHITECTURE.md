@@ -51,9 +51,9 @@ Le client SEPT utilise par défaut :
 
 Le client appelle les endpoints llama.cpp nécessaires au formatage et au comptage des tokens, puis `/v1/chat/completions`. Les requêtes de complétion sont actuellement non-streaming (`stream=False)).
 
-### Dette de chemin du lanceur
+### Configuration du lanceur
 
-Le fichier `Sept/serv_prod/scripts/start_llama_server.py` définit encore la racine comme `D:\SEPT` en dur. Il construit le chemin du binaire, du modèle, des logs et du PID depuis cette racine. Le smoke test CLI confirme que le serveur disponible sur localhost répond ; il ne prouve pas que le lanceur a été adapté au workspace actuel. Ce point doit être corrigé avant de considérer le démarrage reproductible depuis `C:\Users\Seb\Documents\Codex\SEPT`.
+Le lanceur llama.cpp doit résoudre les chemins du binaire, du modèle, des logs et du PID depuis la configuration du workspace actif. Il ne doit pas dépendre d'un chemin absolu historique. Son démarrage autonome n'est pas couvert par les validations décrites ici.
 
 ## 4. Cycle d'un tour conversationnel
 
@@ -88,7 +88,7 @@ Les tests automatisés doivent continuer à utiliser des bases temporaires isol�
 
 Le choix est arrêté : assistant-ui avec ExternalStoreRuntime, dans un frontend React/TypeScript local. Le frontend doit communiquer avec l'API SEPT sans lire SQLite, reconstruire le contexte ou appeler llama.cpp directement.
 
-Le module `Sept/serv_test/scripts/api_server.py`, désormais versionné sur GitHub `main`, crée une application FastAPI pour TEST et implémente les trois routes du contrat V1. Uvicorn l'a servi localement sur `127.0.0.1:8000` lors du premier échange réel depuis SeptGPT le 4 décembre. L'implémentation est synchrone/non-streaming et délègue la génération à `run_turn()`.
+Le module `Sept/serv_test/scripts/api_server.py`, présent dans le workspace applicatif local, crée une application FastAPI pour TEST et implémente les trois routes du contrat V1. Uvicorn l'a servi localement sur `127.0.0.1:8000` lors du premier échange réel depuis SeptGPT le 4 décembre. L'implémentation est synchrone/non-streaming et délègue la génération à `run_turn()`.
 
 Les GET ouvrent SQLite en `mode=ro` et activent `PRAGMA query_only=ON`; les conversations oubliées sont masquées. Le POST valide le corps, utilise un verrou global non bloquant dans le processus, appelle `run_turn()` avec les valeurs par défaut de TEST et relit les messages persistés. Les erreurs de résumé et consolidation restent gérées en best-effort par `run_turn()`.
 
@@ -96,10 +96,9 @@ Le proxy Vite et un premier échange HTTP réel depuis le frontend jusqu'à llam
 
 Le carnet de route et les constats détaillés sont conservés dans [l'audit interface](../frontend/INTERFACE_ARCHITECTURE_AUDIT.md), [le contrat Frontend/Backend](../frontend/FRONTEND_BACKEND_CONTRACT.md) et [UI_PLAN.md](UI_PLAN.md).
 
-## 8. Hygiène du dépôt
+## 8. Périmètre du dépôt documentaire
 
-Le commit `b158bef` a retiré du suivi Git les bases SQLite et les artefacts runtime précédemment présents. L'arbre `main` vérifié ne contient plus de bases SQLite, logs ni caches Python. Les bases et artefacts restent dans la copie Dropbox locale; ne pas les supprimer ou modifier lors d'un audit documentaire.
-
+Le dépôt GitHub associé à SEPT contient uniquement la documentation. Le code applicatif, les bases SQLite, les modèles, les environnements et les runtimes restent dans le workspace local. Les validations de code mentionnées ici sont des observations locales et ne signifient pas que les sources applicatives sont hébergées dans ce dépôt.
 
 ## 9. Répartition cible interface / API / cœur
 
@@ -128,6 +127,6 @@ Le frontend détient uniquement l'état temporaire de présentation. Les IDs de 
 - Import et appels directs des handlers vérifiés avec une base temporaire; le succès POST a utilisé un `run_turn()` simulé. Aucun appel au moteur ou à une base persistante n'a eu lieu.
 - Validé localement le 4 décembre : lancement Uvicorn sur loopback, proxy Vite, premier échange réel depuis SeptGPT jusqu'à llama.cpp et retour de la réponse.
 - À vérifier : Host/Origin, CORS, rechargement navigateur et persistance complète du fil. Garder un seul worker tant que le verrou de génération n'est pas coordonné entre processus.
-- L'API et le frontend sont versionnés sur GitHub `main` depuis `b158bef`.
+- L'API et le frontend sont conservés dans le workspace applicatif local depuis `b158bef`.
 - Ne pas importer le script `start_llama_server.py`; il contient des effets de bord et des chemins historiques à corriger séparément.
 - Ne pas promettre streaming, annulation ou diagnostics historiques exacts avant implémentation et validation.

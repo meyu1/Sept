@@ -1,6 +1,6 @@
 # SEPT — architecture opérationnelle
 
-**Mise à jour :** 3 décembre 2026  
+**Mise à jour :** 5 décembre 2026  
 **Dépôt :** `meyu1/Sept`, branche `main` (SHA courant sur GitHub)
 
 Ce document décrit le code présent et les validations locales rapportées. Il distingue le workspace actif du runtime llama.cpp, dont le lanceur contient encore un ancien chemin absolu.
@@ -76,6 +76,7 @@ L'historique brut reste la source de vérité. Les résumés sont des données d
 - Migration 004 : liens entre mémoires durables et éléments de résumé.
 - Version courante : V4.
 - Le runner calcule SHA-256 sur les octets exacts des fichiers SQL et bloque si une migration déjà appliquée ne correspond plus au registre.
+- Vérification en lecture seule le 5 décembre : les bases PROD et TEST indiquent `schema_version = 4` et les migrations 1 à 4; les SHA-256 des fichiers 003/004 correspondent aux registres des deux bases.
 - Le fichier racine `.gitattributes` impose `*.sql text eol=lf`. Les quatre migrations 003/004 de PROD et TEST ont été normalisées en LF dans le workspace actif.
 
 ## 6. Tests

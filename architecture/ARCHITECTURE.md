@@ -127,6 +127,6 @@ Le frontend détient uniquement l'état temporaire de présentation. Les IDs de 
 - Import et appels directs des handlers vérifiés avec une base temporaire; le succès POST a utilisé un `run_turn()` simulé. Aucun appel au moteur ou à une base persistante n'a eu lieu.
 - Validé localement le 4 décembre : lancement Uvicorn sur loopback, proxy Vite, premier échange réel depuis SeptGPT jusqu'à llama.cpp et retour de la réponse.
 - À vérifier : Host/Origin, CORS, rechargement navigateur et persistance complète du fil. Garder un seul worker tant que le verrou de génération n'est pas coordonné entre processus.
-- L'API et le frontend sont conservés dans le workspace applicatif local depuis `b158bef`.
+- L'API et le frontend sont conservés dans le workspace applicatif local lors de la validation locale du 4 décembre 2026.
 - Ne pas importer le script `start_llama_server.py`; il contient des effets de bord et des chemins historiques à corriger séparément.
 - Ne pas promettre streaming, annulation ou diagnostics historiques exacts avant implémentation et validation.
